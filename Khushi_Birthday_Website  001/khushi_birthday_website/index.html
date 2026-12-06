@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Khushi ✨</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Pacifico&family=Playfair+Display:wght@600;700&display=swap');
+:root{--pink:#ff5fa2;--deep:#7a3c83;--ink:#45284f;--cream:#fff8fc;--lav:#eee2ff}
+*{box-sizing:border-box}body{margin:0;font-family:'DM Sans',sans-serif;color:var(--ink);background:radial-gradient(circle at 20% 10%,#ffe0ef,transparent 35%),radial-gradient(circle at 90% 90%,#e4d8ff,transparent 38%),linear-gradient(135deg,#fff5fa,#f3eaff);min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.3;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:24px 24px}
+#app{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:26px 16px 100px}
+.slide{display:none;width:min(100%,980px);min-height:min(690px,calc(100vh - 140px));padding:clamp(24px,5vw,54px);border:1px solid #ffffffbd;border-radius:32px;background:#ffffffc9;box-shadow:0 24px 80px #9a5b8b24;backdrop-filter:blur(14px);position:relative;overflow:hidden;animation:enter .55s ease}
+.slide.active{display:flex;flex-direction:column;justify-content:center}
+@keyframes enter{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+h1,h2{font-family:'Playfair Display',serif;margin:8px 0 16px;color:#713d78}h1{font-size:clamp(2.3rem,6vw,4.6rem);line-height:1.08}h2{font-size:clamp(1.8rem,4vw,3rem)}p{font-size:1.05rem;line-height:1.75}
+.script{font-family:Pacifico,cursive;color:#e94e98}.eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:.76rem;font-weight:700;color:#b15a9a}
+.btn{border:0;border-radius:999px;padding:14px 24px;background:linear-gradient(110deg,#ff65a8,#a66ce0);color:white;font-weight:700;font-size:1rem;cursor:pointer;box-shadow:0 9px 24px #d95b9a40;transition:.2s}
+.btn:hover{transform:translateY(-2px)}.btn.secondary{background:#fff;color:#a14f91;border:1px solid #efc8e5;box-shadow:none}
+.center{text-align:center;align-items:center}.actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:20px}
+input{padding:15px 18px;border:1px solid #edc6e2;border-radius:16px;background:#fff;width:min(100%,330px);font-size:1rem;text-align:center;outline:none}
+.error{color:#c33b72;min-height:24px}.decor{position:absolute;opacity:.7;font-size:2rem;animation:float 5s ease-in-out infinite;pointer-events:none}
+@keyframes float{50%{transform:translateY(-15px) rotate(8deg)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-top:20px}
+.photo{background:#fff;padding:10px 10px 32px;border-radius:8px;box-shadow:0 10px 25px #7b4d7625;transform:rotate(var(--r));}
+.photo img{width:100%;height:220px;object-fit:cover;border-radius:4px}.photo small{display:block;text-align:center;margin-top:10px;font-family:Pacifico,cursive;color:#a45b91}
+.card{background:#fff9fd;border:1px solid #f5d8eb;border-radius:20px;padding:18px;box-shadow:0 8px 24px #9b5c8b12}
+.reason{display:flex;gap:12px;align-items:center}.number{background:#ffe0ef;color:#bd4b8d;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font-weight:700;flex-shrink:0}
+.letter{background:#fffaf1;border:1px solid #f2d6b6;border-radius:8px;padding:clamp(20px,4vw,38px);box-shadow:0 12px 30px #8a5b3520;max-width:700px}
+video{width:100%;max-height:390px;background:#1d1522;border-radius:20px;box-shadow:0 12px 30px #6c39752b}
+.musicbox{display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap;background:#fff5fb;border-radius:22px;padding:22px;margin:20px auto;max-width:600px}
+.cake{font-size:clamp(6rem,18vw,10rem);filter:drop-shadow(0 12px 10px #d85b9b35);animation:bob 2.5s infinite}@keyframes bob{50%{transform:translateY(-10px)}}
+#nav{position:fixed;bottom:0;left:0;right:0;padding:14px 16px calc(14px + env(safe-area-inset-bottom));display:flex;justify-content:center;align-items:center;gap:12px;background:#fff9;backdrop-filter:blur(14px);border-top:1px solid #fff}
+#nav button{min-width:110px}#progress{font-size:.85rem;color:#86527f;font-weight:700;min-width:70px;text-align:center}
+#bar{height:5px;background:#f5d6e9;border-radius:10px;overflow:hidden;width:min(160px,20vw)}#fill{height:100%;background:linear-gradient(90deg,#ff69a8,#9d6ce0);width:0;transition:.3s}
+#musicDock{position:fixed;right:14px;top:14px;z-index:5;background:#fff9;border:1px solid #fff;border-radius:999px;padding:9px 13px;display:none;gap:8px;align-items:center;box-shadow:0 5px 18px #7b467522}
+#musicDock button{border:0;background:none;color:#a44991;font-weight:700;cursor:pointer}
+#noBtn{position:relative}#surpriseArea{position:relative;min-height:120px;display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;width:100%}
+#noBtn.running{position:absolute;transition:left .13s ease,top .13s ease;z-index:3}
+@media(max-width:600px){.slide{border-radius:22px;padding:25px 19px;min-height:calc(100vh - 130px)}.photo img{height:180px}#nav button{min-width:86px;padding:12px 15px}#bar{display:none}}
+</style>
+</head>
+<body>
+<div id="musicDock"><span>🎵 Preet Re</span><button id="musicToggle">▶ Play</button><input id="volume" aria-label="Volume" type="range" min="0" max="1" step=".05" value=".7" style="width:76px;padding:0"></div>
+<audio id="song" src="assets/preet-re.mpeg" preload="metadata" loop></audio>
+<main id="app">
+<section class="slide active center" data-title="Password">
+ <span class="decor" style="top:8%;left:8%">🌸</span><span class="decor" style="right:9%;bottom:12%">✨</span>
+ <div class="eyebrow">A little surprise is waiting</div><h1 class="script">Hey Khushi! 💗</h1><p>Someone has made a little world of memories just for you.</p>
+ <div style="margin:12px auto"><div style="font-size:2.2rem">🔐</div><input id="password" type="password" placeholder="Enter your secret password" maxlength="20"></div>
+ <button class="btn" id="unlock">Unlock My Surprise ✨</button><p class="error" id="passError"></p><small>Hint: Your special year 😉</small>
+</section>
+<section class="slide center" data-title="Surprise">
+ <div class="eyebrow">Before we begin...</div><h1 class="script">Do you want a surprise? 🎁</h1><p>A tiny celebration, made with lots of care!</p>
+ <div id="surpriseArea"><button class="btn" id="yesBtn">YES, SHOW ME! 💗</button><button class="btn secondary" id="noBtn">NO 🙈</button></div>
+ <p id="noMessage" class="script"></p>
+</section>
+<section class="slide center" data-title="Welcome">
+ <div class="eyebrow">This little celebration is for you</div><h1 class="script">Welcome, Khushi! 🎀</h1><p>Get comfy, turn up the happiness, and enjoy every little page. You deserve a day full of smiles, laughter and lovely surprises.</p>
+ <div style="font-size:4rem">🌷 🦋 🎈</div><p><b>Ready for a little trip through memories?</b></p>
+</section>
+<section class="slide center" data-title="Music">
+ <div class="eyebrow">A song for the celebration</div><h2 class="script">Let's set the birthday mood 🎧</h2><div style="font-size:4rem">🎶 💗 🎶</div>
+ <div class="musicbox"><div style="font-size:2.5rem">🎵</div><div><b>Preet Re</b><br><small>Your selected song</small></div><button class="btn" id="pagePlay">▶ Play song</button></div>
+ <p>Music starts after you press play. You can pause or adjust the volume anytime using the music control at the top.</p>
+</section>
+<section class="slide center" data-title="Countdown">
+ <div class="eyebrow">A special day is on its way</div><h2 class="script">Birthday Countdown ⏳</h2><p>Counting down to 7 December!</p>
+ <div class="grid" style="grid-template-columns:repeat(4,minmax(65px,1fr));max-width:620px;margin:25px auto">
+  <div class="card"><h2 id="days">--</h2><small>Days</small></div><div class="card"><h2 id="hours">--</h2><small>Hours</small></div><div class="card"><h2 id="minutes">--</h2><small>Minutes</small></div><div class="card"><h2 id="seconds">--</h2><small>Seconds</small></div>
+ </div><h2 class="script" id="countLabel">7 December • Khushi's Day 💝</h2><small>Countdown follows Indian Standard Time (IST).</small>
+</section>
+<section class="slide center" data-title="Birthday Wish">
+ <div style="font-size:4rem">🎈🎉🎈</div><h1 class="script">Happy Birthday, Khushi!</h1><p>May your new year bring you new adventures, kind people, peaceful moments and countless reasons to smile.</p><div style="font-size:3rem">💐 🧁 💖</div>
+</section>
+<section class="slide" data-title="Friendship">
+ <div class="eyebrow">A collection of little moments</div><h2 class="script">Our Friendship 📸</h2><p>Some people make ordinary days brighter. Here are a few snapshots to keep those smiles close.</p>
+ <div class="grid" id="friendPhotos"></div>
+</section>
+<section class="slide" data-title="Gallery">
+ <div class="eyebrow">Every picture has its own little story</div><h2 class="script">Beautiful Memories 🌸</h2><p>A scrapbook of smiles, styles and moments worth remembering.</p><div class="grid" id="morePhotos"></div>
+</section>
+<section class="slide" data-title="Funny Moments">
+ <div class="eyebrow">Because friendship needs laughter</div><h2 class="script">Some Fun & Smiles 😂</h2><div class="grid">
+ <div class="card"><div style="font-size:2rem">😄</div><h3>Random laughs</h3><p>The best memories are often the unplanned ones.</p></div>
+ <div class="card"><div style="font-size:2rem">🙈</div><h3>Little madness</h3><p>Keep being your cheerful, wonderfully unique self.</p></div>
+ <div class="card"><div style="font-size:2rem">🤭</div><h3>Inside jokes</h3><p>Some moments don't need explaining. They just make us smile.</p></div></div>
+</section>
+<section class="slide" data-title="Videos">
+ <div class="eyebrow">Press play and relive a moment</div><h2 class="script">Our Video Memories 🎬</h2><p>Your shared clips, collected in one place.</p><div class="grid" id="videoGallery"></div>
+</section>
+<section class="slide" data-title="Reasons">
+ <div class="eyebrow">A little appreciation list</div><h2 class="script">10 Reasons You're Special 💗</h2><div class="grid" id="reasons"></div>
+</section>
+<section class="slide center" data-title="Letter">
+ <div class="eyebrow">A few words from the heart</div><h2 class="script">A Little Letter for You 💌</h2>
+ <div class="letter"><p>Dear Khushi,</p><p>Some friendships are a beautiful part of life, and I'm genuinely grateful for yours. Thank you for the smiles, the care, the laughter and all those little moments that make memories special.</p><p>Keep smiling, keep growing, and never stop being the kind-hearted person you are. I hope this year brings you happiness, confidence, good health and everything you've been working for.</p><p>Wishing you a wonderful birthday and a year full of blessings!</p><p class="script" style="text-align:right">Your friend,<br>Abhishek ❤️</p></div>
+</section>
+<section class="slide center" data-title="Prayer">
+ <div style="font-size:3.5rem">🙏🌼</div><h2 class="script">A Little Prayer for You</h2><p>May you always find strength when days are difficult, peace when life gets busy, people who value you, and opportunities that help you shine.</p><p>May your dreams grow bigger and your smile stay brighter. 💛</p>
+</section>
+<section class="slide center" data-title="Cake">
+ <div class="eyebrow">Make a birthday wish!</div><h2 class="script">Time for Cake 🎂</h2><div class="cake" id="cake">🎂</div><p id="cakeText">Tap the button to make a wish and celebrate!</p><button class="btn" id="wishBtn">Make a Wish ✨</button>
+</section>
+<section class="slide center" data-title="Final Message">
+ <div style="font-size:3rem">💖🦋✨</div><h1 class="script">Stay Happy, Khushi!</h1><p>Thank you for being a wonderful friend. Keep shining in your own way. The world needs your kindness and your smile.</p><h2 class="script">Happy Birthday! 🎉</h2>
+</section>
+<section class="slide center" data-title="Credits">
+ <div class="eyebrow">A little surprise, made with care</div><div style="font-size:3rem">🌷 ✨ 🌷</div><h1 class="script">Happy Birthday<br>Khushi!</h1><p>Hope this little website made you smile.</p><p class="eyebrow" style="margin-top:28px">MADE & CREATED BY</p><div style="font-family:Playfair Display,serif;font-size:clamp(2rem,6vw,4rem);font-weight:700;color:#d94f9a;text-shadow:0 4px 20px #ed9bc955">ABHISHEK PANDEY</div><p class="script">Crafted with care, just for you. 💗</p>
+</section>
+</main>
+<nav id="nav" style="display:none"><button class="btn secondary" id="prev">← Previous</button><div id="progress">03 / 16</div><div id="bar"><div id="fill"></div></div><button class="btn" id="next">Next →</button></nav>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let current=0,unlocked=false;
+const nav=document.getElementById('nav'),dock=document.getElementById('musicDock'),song=document.getElementById('song');
+function show(i){current=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,n)=>s.classList.toggle('active',n===current));nav.style.display=current>=2?'flex':'none';dock.style.display=current>=2?'flex':'none';document.getElementById('prev').disabled=current===2;document.getElementById('next').textContent=current===slides.length-1?'Start again ↻':'Next →';document.getElementById('progress').textContent=String(current+1).padStart(2,'0')+' / '+slides.length;document.getElementById('fill').style.width=((current+1)/slides.length*100)+'%';window.scrollTo({top:0,behavior:'smooth'});}
+document.getElementById('unlock').onclick=()=>{if(document.getElementById('password').value==='2007'){unlocked=true;document.getElementById('passError').textContent='';show(1)}else document.getElementById('passError').textContent='Not quite! Try again 😊'};
+document.getElementById('password').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('unlock').click()});
+document.getElementById('yesBtn').onclick=()=>{show(2);try{song.play().then(()=>document.getElementById('musicToggle').textContent='Ⅱ Pause').catch(()=>{})}catch(e){}};
+const noBtn=document.getElementById('noBtn'),area=document.getElementById('surpriseArea');let escapes=0;
+function runAway(){if(!noBtn.classList.contains('running'))noBtn.classList.add('running');const a=area.getBoundingClientRect(),b=noBtn.getBoundingClientRect();const maxX=Math.max(0,a.width-b.width),maxY=Math.max(0,a.height-b.height);noBtn.style.left=Math.random()*maxX+'px';noBtn.style.top=Math.random()*maxY+'px';escapes++;document.getElementById('noMessage').textContent=escapes>4?'Arey! Itni bhi kya jaldi hai NO bolne ki? 😂':'Oops! You almost got me! 🙈';}
+noBtn.addEventListener('mouseenter',runAway);noBtn.addEventListener('touchstart',e=>{e.preventDefault();runAway()},{passive:false});noBtn.addEventListener('focus',runAway);noBtn.addEventListener('click',e=>{e.preventDefault();runAway()});
+document.getElementById('prev').onclick=()=>show(current-1);document.getElementById('next').onclick=()=>{if(current===slides.length-1){song.pause();song.currentTime=0;document.getElementById('password').value='';show(0)}else show(current+1)};
+function toggleSong(){if(song.paused){song.play().then(()=>document.getElementById('musicToggle').textContent='Ⅱ Pause').catch(()=>alert('Tap Play to start the song.'))}else{song.pause();document.getElementById('musicToggle').textContent='▶ Play'}}
+document.getElementById('musicToggle').onclick=toggleSong;document.getElementById('pagePlay').onclick=toggleSong;document.getElementById('volume').oninput=e=>song.volume=Number(e.target.value);song.volume=.7;
+const photos=['photo-1.jpeg','photo-2.jpeg','photo-3.jpeg','photo-4.jpeg','photo-5.webp','photo-6.jpeg','photo-7.jpeg'];
+function photoCard(src,i){return `<div class="photo" style="--r:${i%2?2:-2}deg"><img src="assets/${src}" alt="Birthday memory ${i+1}" loading="lazy"><small>${['A lovely memory ✨','Keep smiling 🌷','A special moment 💗','Simply you 🦋','Little joys 🌸','Always shine ✨','Beautiful memories 💕'][i%7]}</small></div>`}
+document.getElementById('friendPhotos').innerHTML=photos.slice(0,4).map(photoCard).join('');
+document.getElementById('morePhotos').innerHTML=photos.slice(4).map((p,i)=>photoCard(p,i+4)).join('');
+const videoFiles=['memory-video-1.mp4','memory-video-2.mp4','memory-video-3.mp4','memory-video-4.mp4','memory-video-5.mp4'].filter(f=>true);
+document.getElementById('videoGallery').innerHTML=videoFiles.map((f,i)=>`<div class="card"><video controls playsinline preload="metadata"><source src="assets/${f}" type="video/mp4">Your browser does not support video.</video><p><b>Memory video ${i+1}</b></p></div>`).join('');
+const reasons=['Your kind heart','Your caring nature','Your cheerful smile','Your strength and courage','Your unique personality','The way you make people smile','Your honesty','Your positive energy','Your dreams and determination','Simply being yourself'];
+document.getElementById('reasons').innerHTML=reasons.map((r,i)=>`<div class="card reason"><span class="number">${i+1}</span><b>${r}</b></div>`).join('');
+document.getElementById('wishBtn').onclick=()=>{document.getElementById('cakeText').textContent='May all your wishes come true, Khushi! 🎉';document.getElementById('cake').textContent='🎂✨🎉';for(let i=0;i<24;i++){const s=document.createElement('span');s.textContent=['✨','💗','🎊','🌸'][i%4];s.className='decor';s.style.left=Math.random()*90+'%';s.style.top=Math.random()*85+'%';document.querySelector('[data-title="Cake"]').appendChild(s);setTimeout(()=>s.remove(),2400)}};
+function countdown(){const now=new Date();let year=now.getFullYear();let target=new Date(`${year}-12-07T00:00:00+05:30`);if(now>=target)target=new Date(`${year+1}-12-07T00:00:00+05:30`);let diff=target-now;const d=Math.floor(diff/86400000);diff%=86400000;const h=Math.floor(diff/3600000);diff%=3600000;const m=Math.floor(diff/60000);const s=Math.floor(diff%60000/1000);['days','hours','minutes','seconds'].forEach((id,i)=>document.getElementById(id).textContent=String([d,h,m,s][i]).padStart(2,'0'));}
+countdown();setInterval(countdown,1000);show(0);
+</script>
+</body></html>
