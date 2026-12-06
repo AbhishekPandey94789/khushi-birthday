@@ -43,7 +43,43 @@ video{width:100%;max-height:390px;background:#1d1522;border-radius:20px;box-shad
 #musicDock button{border:0;background:none;color:#a44991;font-weight:700;cursor:pointer}
 #noBtn{position:relative}#surpriseArea{position:relative;min-height:120px;display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;width:100%}
 #noBtn.running{position:absolute;transition:left .13s ease,top .13s ease;z-index:3}
-@media(max-width:600px){.slide{border-radius:22px;padding:25px 19px;min-height:calc(100vh - 130px)}.photo img{height:180px}#nav button{min-width:86px;padding:12px 15px}#bar{display:none}}
+@media(max-width:600px) {
+    #app {
+        padding: 15px 10px 90px;
+    }
+
+    .slide {
+        width: 100%;
+        border-radius: 22px;
+        padding: 22px 14px;
+        min-height: calc(100vh - 130px);
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .photo {
+        width: 100%;
+        transform: none;
+    }
+
+    .photo img {
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+    }
+
+    #nav button {
+        min-width: 86px;
+        padding: 12px 15px;
+    }
+
+    #bar {
+        display: none;
+    }
+}
 </style>
 </head>
 <body>
