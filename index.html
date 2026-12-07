@@ -181,7 +181,72 @@ document.getElementById('videoGallery').innerHTML=videoFiles.map((f,i)=>`<div cl
 const reasons=['Your kind heart','Your caring nature','Your cheerful smile','Your strength and courage','Your unique personality','The way you make people smile','Your honesty','Your positive energy','Your dreams and determination','Simply being yourself'];
 document.getElementById('reasons').innerHTML=reasons.map((r,i)=>`<div class="card reason"><span class="number">${i+1}</span><b>${r}</b></div>`).join('');
 document.getElementById('wishBtn').onclick=()=>{document.getElementById('cakeText').textContent='May all your wishes come true, Khushi! 🎉';document.getElementById('cake').textContent='🎂✨🎉';for(let i=0;i<24;i++){const s=document.createElement('span');s.textContent=['✨','💗','🎊','🌸'][i%4];s.className='decor';s.style.left=Math.random()*90+'%';s.style.top=Math.random()*85+'%';document.querySelector('[data-title="Cake"]').appendChild(s);setTimeout(()=>s.remove(),2400)}};
-function countdown(){const now=new Date();let year=now.getFullYear();let target=new Date(`${year}-12-07T00:00:00+05:30`);if(now>=target)target=new Date(`${year+1}-12-07T00:00:00+05:30`);let diff=target-now;const d=Math.floor(diff/86400000);diff%=86400000;const h=Math.floor(diff/3600000);diff%=3600000;const m=Math.floor(diff/60000);const s=Math.floor(diff%60000/1000);['days','hours','minutes','seconds'].forEach((id,i)=>document.getElementById(id).textContent=String([d,h,m,s][i]).padStart(2,'0'));}
+
+function countdown() {
+    const now = new Date();
+
+    const parts = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Kolkata',
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric'
+    }).formatToParts(now);
+
+    const day = Number(parts.find(p => p.type === 'day').value);
+    const month = Number(parts.find(p => p.type === 'month').value);
+    let year = Number(parts.find(p => p.type === 'year').value);
+
+    const section = document.querySelector('[data-title="Countdown"]');
+    const celebration = document.getElementById('birthdayCelebration');
+    const grid = section.querySelector('.grid');
+    const label = document.getElementById('countLabel');
+    const eyebrow = section.querySelector('.eyebrow');
+    const heading = section.querySelector('h2');
+    const paragraph = section.querySelector('p');
+    const note = section.querySelectorAll('small');
+
+    if (month === 12 && day === 7) {
+        celebration.style.display = 'block';
+        grid.style.display = 'none';
+        label.style.display = 'none';
+        eyebrow.style.display = 'none';
+        heading.style.display = 'none';
+        paragraph.style.display = 'none';
+        note[note.length - 1].style.display = 'none';
+        return;
+    }
+
+    celebration.style.display = 'none';
+    grid.style.display = 'grid';
+    label.style.display = 'block';
+    eyebrow.style.display = 'block';
+    heading.style.display = 'block';
+    paragraph.style.display = 'block';
+    note[note.length - 1].style.display = 'block';
+
+    if (month > 12 || (month === 12 && day > 7)) {
+        year++;
+    }
+
+    const target = new Date(
+        Date.UTC(year, 11, 7, 0, 0, 0) - 330 * 60 * 1000
+    );
+
+    let diff = target.getTime() - now.getTime();
+
+    const d = Math.floor(diff / 86400000);
+    diff %= 86400000;
+    const h = Math.floor(diff / 3600000);
+    diff %= 3600000;
+    const m = Math.floor(diff / 60000);
+    const s = Math.floor(diff % 60000 / 1000);
+
+    ['days', 'hours', 'minutes', 'seconds'].forEach((id, i) => {
+        document.getElementById(id).textContent =
+            String([d, h, m, s][i]).padStart(2, '0');
+    });
+}
+    
 countdown();setInterval(countdown,1000);show(0);
 </script>
 </body></html>
